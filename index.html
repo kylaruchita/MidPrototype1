@@ -99,6 +99,7 @@ tr.go{cursor:pointer}tr.go:hover td:not(.ok):not(.near):not(.over){background:va
 .cal{position:fixed;z-index:35;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #14204a44;padding:10px;width:250px;text-align:center}
 .cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:6px 0}.cal .days>*{padding:4px 0;border:0;background:none;border-radius:5px;font-weight:400}
 .cal .days button:hover{background:var(--blubg)}.cal .days .sel{background:var(--navy);color:#fff;font-weight:700}.cal small{color:var(--mute)}
+.opts{display:flex;gap:10px;flex-wrap:wrap}.form .opts label{flex-direction:row;align-items:center;gap:8px;border:1.5px solid var(--bd);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;background:#fff}.form .opts label:has(input:checked){border-color:var(--blu);background:var(--blubg);color:var(--blu)}.form .opts input{width:auto!important;padding:0}.form .hint{font-weight:400;color:var(--mute)}
 .rem{width:340px;background:var(--soft);padding:6px}
 .rem .p{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#e6ecf5;border:0;border-radius:10px;margin-top:10px;padding:10px 12px;font-weight:400}
 .rem .p i{width:34px;height:34px;flex:none;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-style:normal}
@@ -152,15 +153,18 @@ const AREAS=['Surabaya (Risk Operations Unit)','Surabaya (Credit Operations Unit
 const METODE=['Internal Courier','External Expedition','Hand Delivery','Internal Courier & Automated Email / E-Office'];
 const MENU=['Reject Maintenance','Akses SIKP','Akses Penjaminan Kredit','SIKP Reports','Advanced Search','View Status','WB ADP Inisiation','WB ADP Approval','WB CR Initiation','WB CR Approval','WB DR Approval','Outstanding Physical CAM'];
 const CER='Cerberus Sigma Global, PT',ASTA='Asta Krida Rumentang, PT';
+const DOCOPT=(a,get,suf='')=>`<div class="full"><b style="font-size:12px">Documents to Send <span class="hint">(pilih satu atau keduanya)</span></b><div class="opts" style="margin-top:5px"><label><input type="checkbox" ${a}="nak" ${get('nak')?'checked':''}> Credit Analysis Note (NAK)</label><label><input type="checkbox" ${a}="mom" ${get('mom')?'checked':''}> Minutes of Meeting (Risalah)</label></div></div>`;
+const docList=o=>[o.nak&&'Nota Analisa Kredit (NAK)',o.mom&&'Risalah'].filter(Boolean).join(' dan ')||'-';
+const DOCOPT2=f=>`<div class="full"><b style="font-size:12px">Documents to Send <span class="hint">(pilih satu atau keduanya)</span></b><div class="opts" style="margin-top:5px"><label><input type="checkbox" id="f-nak" ${f.nak?'checked':''}> Credit Analysis Note (NAK)</label><label><input type="checkbox" id="f-mom" ${f.mom?'checked':''}> Minutes of Meeting (Risalah)</label></div></div>`;
 const stcls=s=>/^Overdue/.test(s)?'over':/^Near/.test(s)?'near':'ok';
 const NOW='18 Dec 2026';
 /* ---------- state ---------- */
 const S={view:'list',bucket:'All',status:'',q:'',city:'Surabaya',loc:'Surabaya Pemuda',name:ASTA,notif:false,tab:'all',read:[false,false,true],bast:2,dtab:'all',dq:'',dst:'',zoom:false,form:1,D:{},
- rem:{no:'OPT.RCO/RCO5.0290/2026',waktu:NOW+', 15:30 WIB',docs:'Credit Analysis Note (NAK)',mom:'Minutes of Meeting (Risalah)',tujuan:REG[7],area:AREAS[1],metode:'Internal Courier & Automated Email / E-Office',pic:'Retail Credit Operations 5',picname:'Sagita Febiana',kurir:'Internal Courier',resi:'sagita.febiana@bankcontoh.co.id',catatan:'Reminder for Submission.',cc:'SME Risk SBC Pemuda',auto:true,to:'sbc.surabaya.pemuda@bankcontoh.co.id',cc2:'nyoman.paramitha@bankcontoh.co.id',attach:true,mail:true,att:''}};
+ rem:{no:'OPT.RCO/RCO5.0290/2026',waktu:NOW+', 15:30 WIB',nak:true,mom:true,tujuan:REG[7],area:AREAS[1],metode:'Internal Courier & Automated Email / E-Office',pic:'Retail Credit Operations 5',picname:'Sagita Febiana',kurir:'Internal Courier',resi:'sagita.febiana@bankcontoh.co.id',catatan:'Reminder for Submission.',cc:'SME Risk SBC Pemuda',auto:true,to:'sbc.surabaya.pemuda@bankcontoh.co.id',cc2:'nyoman.paramitha@bankcontoh.co.id',attach:true,mail:true,att:''}};
 const rowOf=n=>X.rows.find(r=>r.name===n),md=n=>X.md[n],idx=n=>X.rows.findIndex(r=>r.name===n);
 const bnum=(n,k)=>{const m=md(n),i=idx(n);return k===1?(m.b1!=='-'?m.b1:'BAST/NAK/21/2026/0'+(480+i*2+5)):(m.b2!=='-'?m.b2:'OPT.RCP/RCO5.0'+(530+i)+'/2026')};
 function cur(){const n=S.name;if(!S.D[n]){const m=md(n),a=n===ASTA,d=n==='Azizah Jaya Teknik, PT';
- const f1={docs:'Credit Analysis Note (NAK)',mom:'Minutes of Meeting',waktu:a||d?'16 Dec 2026, 10:15 WIB':NOW+', 15:30 WIB',tujuan:REG[7],area:AREAS[1],metode:'Internal Courier',pic:'Sekretaris Komite',picname:(m.sender0.split(' - ')[1]||'Andika Perkasa'),kurir:'Budi Santoso (Internal Courier)',resi:'0812-3456-7890 / Internal',catatan:'Original physical NAK document complete with disposition attachments dispatched via internal courier from SEKOM Surabaya to Risk Team.'};
+ const f1={nak:true,mom:true,waktu:a||d?'16 Dec 2026, 10:15 WIB':NOW+', 15:30 WIB',tujuan:REG[7],area:AREAS[1],metode:'Internal Courier',pic:'Sekretaris Komite',picname:(m.sender0.split(' - ')[1]||'Andika Perkasa'),kurir:'Budi Santoso (Internal Courier)',resi:'0812-3456-7890 / Internal',catatan:'Original physical NAK document complete with disposition attachments dispatched via internal courier from SEKOM Surabaya to Risk Team.'};
  const f2={...f1,waktu:NOW+', 15:30 WIB',pic:'Risk Operations',picname:'Ahmad Rifai',kurir:m.courier!=='-'?m.courier:'Budi Santoso (Internal Courier)',resi:m.contact!=='-'?m.contact:'0812-3456-9383',catatan:'Original physical NAK document complete with disposition attachments dispatched via internal courier from Risk Team to Credit Operations (CO) Team.'};
  S.D[n]={stage:a?2:d?4:0,t:{2:'16 Dec 2026, 13:00 WIB',4:'17 Dec 2026, 09:30 WIB'},f:{1:f1,2:f2}}}return S.D[n]}
 const stage=n=>{const o=S.name;S.name=n;const s=cur().stage;S.name=o;return s};
@@ -201,7 +205,7 @@ function detail(){const n=S.name,m=md(n),r=rowOf(n),C=cur(),s=C.stage,b=S.bast,f
  const log=(c,d,t,x)=>`<div style="--c:${c}">${d}<b>${t}</b>${x}</div>`;
  const bs=bnum(n,1);
  return `<div class="crumb"><button data-a="home">Home</button> › <button data-a="home">Physical NAK Submission Monitoring</button> › Dispatch Status &amp; Relay</div>
- <div class="dhead"><div><h1>${esc(n)}</h1><div class="idrow">Debtor ID: <b>${esc(m.cif)}</b><span class="pill ${ST[s][0]}">${ST[s][1]}</span><span class="pill ${duePill[0]}">${esc(duePill[1])}</span></div></div>${s<4?'<button class="org" data-a="remind" data-v="'+esc(n)+'">Send Reminder</button>':''}</div>
+ <div class="dhead"><div><h1>${esc(n)}</h1><div class="idrow">Debtor ID: <b>${esc(m.cif)}</b><span class="pill ${ST[s][0]}">${ST[s][1]}</span><span class="pill ${duePill[0]}">${esc(duePill[1])}</span></div></div>${s<4?'<button class="org" data-a="letter">Send Reminder</button>':''}</div>
  ${s<4&&m.banner&&m.banner!=='-'?`<div class="banner">${esc(m.banner)}</div>`:''}
  <div class="grid" style="margin-top:10px">
  <section class="box"><div class="bh"><h2>Debtor &amp; Facility Summary</h2><small>Facility Record</small></div><div class="in">${pairs([['CIF',m.cif],['Account Number',m.acct],['Credit Limit',m.limit],['Facility Type',m.fac],['Agreement Date',m.agr],['Due Date',m.due,'o'],['Unit Pemrakarsa (BU)',m.bu],['Initial Sender',m.sender0],['Routing Recipient',m.recip],['Perjanjian Kredit',m.pk]])}</div></section>
@@ -228,7 +232,7 @@ function preview(){const r=S.rem,n=S.name,row=rowOf(n),[y,mo,d]=parseD(r.waktu);
  <div class="addr">${WAVE.replace('width="104" height="34"','width="60" height="20"')}<b>PT Bank Contoh (Persero) Tbk.</b><br>Retail Credit Operations 5<br>Gedung Contoh Lt. 2<br>Surabaya, Indonesia</div></div>
  <p style="text-align:left">Kepada<br><b>PT Bank Contoh (Persero) Tbk</b><br>Small Medium Enterprise Banking Center Surabaya Pemuda<br>Surabaya<br>Up. Ibu Nyoman Sita Paramitha selaku SBC Head Surabaya Pemuda</p>
  <p style="text-align:left">Perihal: <b>Pengingat Penyerahan NAK dan Risalah Debitur atas nama ${esc(n)}</b></p>
- <p>Berdasarkan hasil monitoring kami terhadap data-data perkreditan debitur kelolaan di SBC Pemuda, dengan ini kami sampaikan ${esc(r.docs)} dan ${esc(r.mom)} yang belum diserahkan sampai dengan tanggal surat:</p>
+ <p>Berdasarkan hasil monitoring kami terhadap data-data perkreditan debitur kelolaan di SBC Pemuda, dengan ini kami sampaikan ${docList(r)} yang belum diserahkan sampai dengan tanggal surat:</p>
  <table class="t"><tr><th>No</th><th>No. Aplikasi / NAK</th><th>Tanggal NAK</th><th>Aging NAK</th><th>Tingkatan Pemutus</th></tr><tr><td>1</td><td>${esc(row.app)}</td><td>${esc(row.nak)}</td><td>${esc(row.aging)}</td><td>${esc(row.lvl)}</td></tr></table>
  <p>Sehubungan dengan hal-hal tersebut, kami harapkan bantuan dan konfirmasi Saudara pada kesempatan pertama atau selambat-lambatnya tanggal <b>30 Desember 2026</b> terkait data Debitur di atas.</p>
  <p>Demikian kami sampaikan, atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>
@@ -239,13 +243,13 @@ function letter(){const r=S.rem,i=(k,l,c='')=>`<label class="${c}">${l}<input da
  <div class="lgrid"><div><h2>Form Pengisian &amp; Otomatisasi Surat</h2><section class="box"><div class="in" style="padding-top:16px"><div class="row" style="margin-bottom:8px"><h2 style="margin:0;font-size:18px">Reminder to Business Unit</h2></div><div class="row" style="margin-bottom:6px;color:var(--mute)">Debitur: ${esc(S.name)}<span class="pill" style="background:var(--soft);color:var(--mute)">Draft Auto-Generated</span></div>
  <div class="note">ⓘ Sistem akan mengirimkan surat resmi secara otomatis via email &amp; sistem internal setelah disubmit.</div><div class="form">
  <label>Letter Number (Auto-generated)<span class="sysg"><input readonly value="${esc(r.no)}"><em>System Generated</em></span></label><label>Dispatch Date &amp; Time<input data-l="waktu" value="${esc(r.waktu)}"></label>
- ${i('docs','Documents to Send')}${i('mom','Minutes (Risalah)')}${sel('tujuan','RCO Destination',REG)}${sel('area','Area / Unit',AREAS)}${sel('metode','Dispatch Method',METODE)}
+ ${DOCOPT('data-l',k=>r[k])}${sel('tujuan','RCO Destination',REG)}${sel('area','Area / Unit',AREAS)}${sel('metode','Dispatch Method',METODE)}
  <label class="sw"><input type="checkbox" data-l="auto" ${r.auto?'checked':''}> <span>Kirim Surat Otomatis Setelah Submit<br><small style="color:var(--mute)">(Auto-Send Email &amp; E-Office)</small></span></label>
  ${i('pic','Sender PIC')}${i('picname','PIC Name')}${i('resi','Tracking / Contact No.')}${i('cc','CC')}
  <label class="full">Notes<textarea data-l="catatan" rows="2">${esc(r.catatan)}</textarea></label>
  <div class="full row"><b>Attachment</b><span>${r.att?esc(r.att):''} <button type="button" data-a="upload">Upload</button></span></div></div>
  <div class="dist"><b>⚙ Automated Distribution Settings</b><div class="form" style="margin-top:10px">${i('to','Auto-Email Recipient')}${i('cc2','CC')}<label>Auto-Attachment<span class="chk"><input type="checkbox" data-l="attach" ${r.attach?'checked':''}> Official PDF Letter</span></label><label>Notification Method<span class="chk"><input type="checkbox" data-l="mail" ${r.mail?'checked':''}> Email</span></label></div></div></div>
- <div class="row" style="padding:12px 18px;border-top:1px solid var(--line)"><button data-a="home">Batal</button><span style="display:flex;gap:10px"><button data-a="draft">Save Draft</button><button class="pri" data-a="autosend">Submit &amp; Auto-Send</button></span></div></section></div>
+ <div class="row" style="padding:12px 18px;border-top:1px solid var(--line)"><button data-a="back">Batal</button><span style="display:flex;gap:10px"><button data-a="draft">Save Draft</button><button class="pri" data-a="autosend">Submit &amp; Auto-Send</button></span></div></section></div>
  <div><h2>Live Letter Preview</h2><section class="pvbox"><div class="pvbar"><b>Preview (A4 PDF)</b><span style="display:flex;gap:8px"><button data-a="zoom">Zoom</button><button data-a="print">Print</button><button data-a="download">Download</button><button data-a="refresh">Refresh</button></span></div><div class="pvbg" id="pv">${preview()}</div></section></div></div>`}
 /* ---------- notifications ---------- */
 const msg='The physical Credit Analysis Note (NAK) document has not yet been submitted to RCO. Please proceed with dispatch and generate the Handover Report (BAST).';
@@ -269,22 +273,23 @@ function form(n){S.form=n;S.notif=false;renderNotif();const rem=n==='rem',f=targ
  $('modal').innerHTML=`<form class="modal" id="kirim" novalidate role="dialog" aria-label="${esc(title)}"><header><div class="row"><h2>${title}</h2><button type="button" class="link" data-a="close" aria-label="Close">✕</button></div><div class="row" style="color:var(--mute)">Debtor: ${esc(nm)}${rem?'':`<span class="pill pr">${n===1?'Physical NAK document awaiting handover':'Physical NAK document awaiting CO handover'}</span>`}</div></header>
  <div class="in"><h2 style="font-size:15px">${rem?'Letter details for Business Unit reminder':'Handover Minutes (BAST) for NAK &amp; Minutes of Meeting — BAST '+n}</h2><div class="note">ⓘ ${rem?'Please complete the details of the reminder letter to the Business Unit.':'Please complete the dispatch details for the physical Credit Analysis Note (NAK) '+(n===1?'to Risk.':'relay to Credit Operations (CO).')}</div><div class="form">
  <label class="full">${rem?'Letter Number':'BAST Number'} (Auto-generated)<span class="sysg"><input readonly value="${esc(rem?S.rem.no:bnum(nm,n))}"><em>System Generated</em></span></label>
- ${i('docs','Documents to Send')}${i('mom','Minutes')}
+ ${DOCOPT2(f)}
  <label>Dispatch Date &amp; Time<span style="display:flex;gap:6px"><input id="f-waktu" value="${esc(f.waktu)}" required><button type="button" data-a="pick" aria-label="Open calendar">📅</button></span></label>${sel('tujuan','RCO Destination',REG)}
  ${sel('area','Area',AREAS)}${sel('metode','Dispatch Method / Type',METODE)}${i('pic','Sender PIC')}${i('picname','PIC Name')}${i('resi','Tracking No. / Courier Contact (Optional)')}${i('kurir','Courier / Expedition Name')}
  <label class="full">Dispatch Notes (Optional)<textarea id="f-catatan" rows="3">${esc(f.catatan)}</textarea></label></div></div>
  <footer><button type="button" data-a="close" style="margin-right:auto">Cancel</button>${rem?'<button type="button" data-a="prevletter">Preview Letter</button>':`<button type="button" data-a="save">Save &amp; Print BAST ${n}</button>`}<button class="pri" type="submit">Submit Document</button></footer></form>`;$('modal').hidden=false}
 function save(){const empty=[...$('kirim').querySelectorAll('[required]')].find(x=>!x.value.trim());if(empty){empty.focus();toast('Please fill in the required fields.');return false}
- const f=target();for(const k in f)if($('f-'+k))f[k]=$('f-'+k).value;return true}
+ if(!$('f-nak').checked&&!$('f-mom').checked){toast('Pilih minimal satu dokumen untuk dikirim.');return false}
+ const f=target();for(const k in f){const el=$('f-'+k);if(el)f[k]=el.type==='checkbox'?el.checked:el.value}return true}
 function words(n){const u=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
  return n<12?u[n]:n<20?u[n-10]+' belas':n<100?(u[Math.floor(n/10)]+' puluh '+u[n%10]).trim():n<200?('seratus '+words(n-100)).trim():n<1000?(u[Math.floor(n/100)]+' ratus '+words(n%100)).trim():n<2000?('seribu '+words(n-1000)).trim():(words(Math.floor(n/1000))+' ribu '+words(n%1000)).trim()}
 function bast(n){const C=cur(),f=C.f[n],[y,mo,d]=parseD(f.waktu),hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date(y,mo,d).getDay()];
  const debtor=S.name.toUpperCase(),nama=esc(f.picname),jab=n===1?'Sekretaris Komite':'Risk Operations',who=(a,b)=>`<div class="who"><span>Nama</span><span>: ${a}</span><span>Jabatan</span><span>: ${b}</span></div>`;
- const dd=(X.docs[S.name]||[]).map((r,i)=>`<tr><td>${i+1}.</td><td>${esc(r.name)}</td><td>${esc(r.no)}</td><td>${esc(r.date)}</td></tr>`).join('');
+ const dd=(X.docs[S.name]||[]).filter(r=>(/^Nota/.test(r.name)&&f.nak)||(/^Risalah/.test(r.name)&&f.mom)).map((r,i)=>`<tr><td>${i+1}.</td><td>${esc(r.name)}</td><td>${esc(r.no)}</td><td>${esc(r.date)}</td></tr>`).join('');
  $('modal').innerHTML=`<div class="modal paper" role="dialog" aria-label="Dokumen BAST"><div class="bar"><b>BAST ${n}</b><button data-a="close">Tutup</button></div><article><div class="mark">CONTOH</div><div class="brand">${WAVE}</div>
  <h3>BERITA ACARA SERAH TERIMA<br>ASLI DOKUMEN DEBITUR<br>${esc(debtor)}<br>Nomor: ${esc(bnum(S.name,n))}</h3>
  <p>Pada hari ini, ${hari} tanggal ${words(d)} bulan ${BLN[mo]} tahun ${words(y)} (${d} ${BLN[mo]} ${y}) yang bertanda tangan di bawah ini:</p>${who(nama,jab)}<p>Bertindak dalam jabatannya tersebut, selanjutnya disebut <b>PIHAK PERTAMA</b>,</p>${who('','')}<p>Bertindak dalam jabatannya tersebut, selanjutnya disebut <b>PIHAK KEDUA</b>,</p>
- <p><b>PIHAK PERTAMA</b> dengan ini menyerahkan kepada <b>PIHAK KEDUA</b> sebagaimana <b>PIHAK KEDUA</b> menyatakan telah menerima dari <b>PIHAK PERTAMA</b> asli dokumen Risalah dan Nota Analisa Kredit (NAK) sebagaimana terinci dalam tabel di bawah ini:</p>
+ <p><b>PIHAK PERTAMA</b> dengan ini menyerahkan kepada <b>PIHAK KEDUA</b> sebagaimana <b>PIHAK KEDUA</b> menyatakan telah menerima dari <b>PIHAK PERTAMA</b> asli dokumen ${docList(f)} sebagaimana terinci dalam tabel di bawah ini:</p>
  <div class="scroll"><table><tr><th>No.</th><th>Jenis Dokumen</th><th>Nomor Dokumen</th><th>Tanggal Dokumen</th></tr>${dd}</table></div>
  <p>Dengan adanya serah terima di atas, maka terhitung mulai tanggal tersebut segala hak, wewenang pengelolaan dan tanggung jawab atas seluruh dokumen-dokumen dimaksud beralih dari <b>PIHAK PERTAMA</b> kepada <b>PIHAK KEDUA</b>.</p><p>Demikian Berita Acara Serah Terima Asli Dokumen ini dibuat dan ditandatangani untuk digunakan sebagaimana mestinya.</p>
  <div class="sign"><div><b>PIHAK PERTAMA</b><br>Yang menyerahkan,<br><br><b>Bank Contoh<br>${n===1?'SEKOM Surabaya':'Risk Operations'}</b><div class="ttd"><u><b>${nama}</b></u><br>${jab}</div></div><div><b>PIHAK KEDUA</b><br>Yang menerima,<br><br><b>Bank Contoh</b></div></div></article></div>`;$('modal').hidden=false}
@@ -325,8 +330,10 @@ document.addEventListener('click',e=>{
  else if(a==='bt'){S.bast=+v;render()}
  else if(a==='adv'){const C=cur();C.stage++;const d=new Date();C.t[C.stage]=NOW+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' WIB';S.bast=C.stage>=2?2:1;if(S.name===CER)S.read[0]=false;render();toast('Simulated: '+ST[C.stage][1])}
  else if(a==='dtab'){S.dtab=v;render()}
- else if(a==='remind'){e.stopPropagation();if(v)S.name=v;remind()}
- else if(a==='sent'){S.rem.to_name=v;form('rem')}
+ else if(a==='remind'){e.stopPropagation();remind()}
+ else if(a==='letter')go('letter')
+ else if(a==='back')go('detail')
+ else if(a==='sent'){close();toast('Reminder sent to '+v+' as notification (simulation).')}
  else if(a==='prevletter'){if(save())go('letter'),close()}
  else if(a==='upload'){S.rem.att='Surat_Reminder_NAK.pdf';render()}
  else if(a==='zoom'){S.zoom=!S.zoom;$('pv').innerHTML=preview()}
