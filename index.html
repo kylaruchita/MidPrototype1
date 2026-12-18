@@ -171,7 +171,7 @@ const stage=n=>{const o=S.name;S.name=n;const s=cur().stage;S.name=o;return s};
 const ST=[['pr','Not Yet Submitted'],['pb','In Transit to Risk'],['pg','Received by Risk'],['pb','In Transit to CO'],['pg','Received by CO']];
 /* ---------- chrome ---------- */
 const WAVE='<svg class="wave" width="104" height="34" viewBox="0 0 104 34" aria-hidden="true"><path d="M4 24C16 4 28 4 40 16S62 28 74 14s18-9 26-4" fill="none" stroke="#fcc012" stroke-width="7" stroke-linecap="round"/></svg>';
-function side(){$('side').innerHTML=`<div class="logo">${WAVE}<span>mandiri</span></div>`+MENU.map(m=>{const o=m==='Outstanding Physical CAM';return `<button class="m ${o?'on':''}" data-a="${o?'home':'soon'}">${m}</button>`}).join('')+
+function side(){$('side').innerHTML=`<div class="logo">${WAVE}<span>Mandiri</span></div>`+MENU.map(m=>{const o=m==='Outstanding Physical CAM';return `<button class="m ${o?'on':''}" data-a="${o?'home':'soon'}">${m}</button>`}).join('')+
  `<div class="rec"><div class="row"><span>Recent</span><button data-a="soon">See All</button></div><button class="m" data-a="nak">Cerberus Sigma Global Indo</button><button class="m" data-a="soon">Sinar Djoyo Lanang</button><button class="m" data-a="soon">Multi Gala Nusantara</button></div>`}
 /* ---------- list ---------- */
 function tableRows(){const q=S.q.toLowerCase();
@@ -229,14 +229,14 @@ const MONS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','d
 const parseD=s=>{const m=String(s).match(/(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4})/);return m?[+m[3],Math.max(0,MONS.indexOf(m[2].toLowerCase())),+m[1]]:[2026,11,18]};
 function preview(){const r=S.rem,n=S.name,row=rowOf(n),[y,mo,d]=parseD(r.waktu);
  return `<div class="a4 ${S.zoom?'z':''}"><div class="hd"><table><tr><td>Nomor</td><td>: ${esc(r.no)}</td></tr><tr><td>Tanggal</td><td>: ${d} ${BLN[mo]} ${y}</td></tr><tr><td>Lampiran</td><td>: -</td></tr></table>
- <div class="addr">${WAVE.replace('width="104" height="34"','width="60" height="20"')}<b>PT Bank mandiri (Persero) Tbk.</b><br>Retail Credit Operations 5<br>Gedung mandiri Lt. 2<br>Surabaya, Indonesia</div></div>
- <p style="text-align:left">Kepada<br><b>PT Bank mandiri (Persero) Tbk</b><br>Small Medium Enterprise Banking Center Surabaya Pemuda<br>Surabaya<br>Up. Ibu Nyoman Sita Paramitha selaku SBC Head Surabaya Pemuda</p>
+ <div class="addr">${WAVE.replace('width="104" height="34"','width="60" height="20"')}<b>PT Bank Mandiri (Persero) Tbk.</b><br>Retail Credit Operations 5<br>Gedung Mandiri Lt. 2<br>Surabaya, Indonesia</div></div>
+ <p style="text-align:left">Kepada<br><b>PT Bank Mandiri (Persero) Tbk</b><br>Small Medium Enterprise Banking Center Surabaya Pemuda<br>Surabaya<br>Up. Ibu Nyoman Sita Paramitha selaku SBC Head Surabaya Pemuda</p>
  <p style="text-align:left">Perihal: <b>Pengingat Penyerahan NAK dan Risalah Debitur atas nama ${esc(n)}</b></p>
  <p>Berdasarkan hasil monitoring kami terhadap data-data perkreditan debitur kelolaan di SBC Pemuda, dengan ini kami sampaikan ${docList(r)} yang belum diserahkan sampai dengan tanggal surat:</p>
  <table class="t"><tr><th>No</th><th>No. Aplikasi / NAK</th><th>Tanggal NAK</th><th>Aging NAK</th><th>Tingkatan Pemutus</th></tr><tr><td>1</td><td>${esc(row.app)}</td><td>${esc(row.nak)}</td><td>${esc(row.aging)}</td><td>${esc(row.lvl)}</td></tr></table>
  <p>Sehubungan dengan hal-hal tersebut, kami harapkan bantuan dan konfirmasi Saudara pada kesempatan pertama atau selambat-lambatnya tanggal <b>30 Desember 2026</b> terkait data Debitur di atas.</p>
  <p>Demikian kami sampaikan, atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>
- <p style="text-align:left;margin-top:12px"><b>PT Bank mandiri (Persero) Tbk<br>Retail Credit Operations 5 - Surabaya</b></p><p style="margin-top:34px;text-align:left"><u><b>Dondo Raudranto</b></u><br>RCO 5 Head</p>
+ <p style="text-align:left;margin-top:12px"><b>PT Bank Mandiri (Persero) Tbk<br>Retail Credit Operations 5 - Surabaya</b></p><p style="margin-top:34px;text-align:left"><u><b>Dondo Raudranto</b></u><br>RCO 5 Head</p>
  <p style="text-align:left"><i>Tembusan:</i><br>• ${esc(r.cc)}</p></div>`}
 function letter(){const r=S.rem,i=(k,l,c='')=>`<label class="${c}">${l}<input data-l="${k}" value="${esc(r[k])}"></label>`,sel=(k,l,o,c='')=>`<label class="${c}">${l}<select data-l="${k}">${o.map(x=>`<option ${x===r[k]?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
  return `<h1 style="text-transform:none">Sistem Pengiriman Surat Otomatis — Reminder Business Unit</h1><div class="sub">Auto-Letter Dispatch Dashboard</div>
@@ -286,13 +286,13 @@ function words(n){const u=['','satu','dua','tiga','empat','lima','enam','tujuh',
 function bast(n){const C=cur(),f=C.f[n],[y,mo,d]=parseD(f.waktu),hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date(y,mo,d).getDay()];
  const debtor=S.name.toUpperCase(),nama=esc(f.picname),jab=n===1?'Sekretaris Komite':'Risk Operations',who=(a,b)=>`<div class="who"><span>Nama</span><span>: ${a}</span><span>Jabatan</span><span>: ${b}</span></div>`;
  const dd=(X.docs[S.name]||[]).filter(r=>(/^Nota/.test(r.name)&&f.nak)||(/^Risalah/.test(r.name)&&f.mom)).map((r,i)=>`<tr><td>${i+1}.</td><td>${esc(r.name)}</td><td>${esc(r.no)}</td><td>${esc(r.date)}</td></tr>`).join('');
- $('modal').innerHTML=`<div class="modal paper" role="dialog" aria-label="Dokumen BAST"><div class="bar"><b>BAST ${n}</b><button data-a="close">Tutup</button></div><article><div class="mark">mandiri</div><div class="brand">${WAVE}</div>
+ $('modal').innerHTML=`<div class="modal paper" role="dialog" aria-label="Dokumen BAST"><div class="bar"><b>BAST ${n}</b><button data-a="close">Tutup</button></div><article><div class="mark">Mandiri</div><div class="brand">${WAVE}</div>
  <h3>BERITA ACARA SERAH TERIMA<br>ASLI DOKUMEN DEBITUR<br>${esc(debtor)}<br>Nomor: ${esc(bnum(S.name,n))}</h3>
  <p>Pada hari ini, ${hari} tanggal ${words(d)} bulan ${BLN[mo]} tahun ${words(y)} (${d} ${BLN[mo]} ${y}) yang bertanda tangan di bawah ini:</p>${who(nama,jab)}<p>Bertindak dalam jabatannya tersebut, selanjutnya disebut <b>PIHAK PERTAMA</b>,</p>${who('','')}<p>Bertindak dalam jabatannya tersebut, selanjutnya disebut <b>PIHAK KEDUA</b>,</p>
  <p><b>PIHAK PERTAMA</b> dengan ini menyerahkan kepada <b>PIHAK KEDUA</b> sebagaimana <b>PIHAK KEDUA</b> menyatakan telah menerima dari <b>PIHAK PERTAMA</b> asli dokumen ${docList(f)} sebagaimana terinci dalam tabel di bawah ini:</p>
  <div class="scroll"><table><tr><th>No.</th><th>Jenis Dokumen</th><th>Nomor Dokumen</th><th>Tanggal Dokumen</th></tr>${dd}</table></div>
  <p>Dengan adanya serah terima di atas, maka terhitung mulai tanggal tersebut segala hak, wewenang pengelolaan dan tanggung jawab atas seluruh dokumen-dokumen dimaksud beralih dari <b>PIHAK PERTAMA</b> kepada <b>PIHAK KEDUA</b>.</p><p>Demikian Berita Acara Serah Terima Asli Dokumen ini dibuat dan ditandatangani untuk digunakan sebagaimana mestinya.</p>
- <div class="sign"><div><b>PIHAK PERTAMA</b><br>Yang menyerahkan,<br><br><b>Bank mandiri<br>${n===1?'SEKOM Surabaya':'Risk Operations'}</b><div class="ttd"><u><b>${nama}</b></u><br>${jab}</div></div><div><b>PIHAK KEDUA</b><br>Yang menerima,<br><br><b>Bank mandiri</b></div></div></article></div>`;$('modal').hidden=false}
+ <div class="sign"><div><b>PIHAK PERTAMA</b><br>Yang menyerahkan,<br><br><b>Bank Mandiri<br>${n===1?'SEKOM Surabaya':'Risk Operations'}</b><div class="ttd"><u><b>${nama}</b></u><br>${jab}</div></div><div><b>PIHAK KEDUA</b><br>Yang menerima,<br><br><b>Bank Mandiri</b></div></div></article></div>`;$('modal').hidden=false}
 function remind(){$('modal').innerHTML='<div class="modal rem" role="dialog" aria-label="Send Reminder"><div class="row" style="padding:8px 10px 0"><h2 style="margin:0 auto">Send Reminder</h2><button class="link" data-a="close" aria-label="Close">✕</button></div>'+[['Raihan Ramdhani','JAKARTA','A'],['Bimo Narendro','JAKARTA','B'],['Maulita Maharani','SURABAYA','C'],['Emmanuella Putri','SURABAYA','D']].map(p=>`<button class="p" data-a="sent" data-v="${p[0]}"><i>🔔</i><span><b>${p[0]}</b><small>SME RISK ${p[1]}</small><small>SEKRETARIS KOMITE ${p[2]}</small></span></button>`).join('')+'</div>';$('modal').hidden=false}
 /* ---------- calendar ---------- */
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];let C;
